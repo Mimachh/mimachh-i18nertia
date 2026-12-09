@@ -28,7 +28,7 @@ class LoadAllTranslations extends Middleware
 
         App::setLocale($languageCode);
 
-        $isAdmin = $request->route()?->getPrefix() === 'admin';
+        $isAdmin = str_starts_with(trim((string) $request->route()?->getPrefix(), '/'), 'admin');
 
         $translations = array_merge(
             ToolboxHelper::getCachedTranslations($languageCode),                  
